@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Draft Assistant - Sleeper Integration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hamburger Menu Button -->
+    <button id="sidebarToggle" class="sidebar-toggle" title="Toggle roster sidebar" aria-label="Toggle roster sidebar">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Current Roster</h3>
+            <button id="closeSidebar" class="close-sidebar">&times;</button>
+        </div>
+        <div id="sidebarRoster" class="sidebar-content">
+            <p>Load your draft to see your current roster</p>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+
+    <div class="container">
+        <header>
+            <h1>🏈 Fantasy Draft Assistant</h1>
+            <p>Get intelligent pick suggestions for your Sleeper draft</p>
+        </header>
+
+        <div class="input-section">
+            <div class="form-group">
+                <label for="draftId">Sleeper Draft ID:</label>
+                <input type="text" id="draftId" placeholder="Enter your draft ID">
+            </div>
+            <div class="form-group">
+                <label for="userId">Your Sleeper User ID:</label>
+                <input type="text" id="userId" placeholder="Enter your user ID">
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="keeperLeague"> This is a keeper league
+                </label>
+            </div>
+            <div id="keeperSection" class="keeper-section" style="display: none;">
+                <h3>Your Keepers</h3>
+                <p>Enter the players you're keeping (one per line):</p>
+                <textarea id="keeperPlayers" placeholder="e.g.&#10;Christian McCaffrey&#10;Cooper Kupp&#10;Travis Kelce" rows="4"></textarea>
+            </div>
+            <button id="loadDraft" class="btn-primary">Load Draft</button>
+        </div>
+
+        <div id="draftInfo" class="draft-info" style="display: none;">
+            <h2>Draft Information</h2>
+            <div id="draftDetails"></div>
+        </div>
+
+        <div id="rosterAnalysis" class="roster-analysis" style="display: none;">
+            <h2>Your Current Roster</h2>
+            <div id="currentRoster"></div>
+        </div>
+
+        <div id="suggestions" class="suggestions" style="display: none;">
+            <h2>🎯 Pick Suggestions</h2>
+            <div class="suggestion-filters">
+                <button class="filter-btn active" data-position="all">All</button>
+                <button class="filter-btn" data-position="QB">QB</button>
+                <button class="filter-btn" data-position="RB">RB</button>
+                <button class="filter-btn" data-position="WR">WR</button>
+                <button class="filter-btn" data-position="TE">TE</button>
+                <button class="filter-btn" data-position="K">K</button>
+                <button class="filter-btn" data-position="DEF">DEF</button>
+            </div>
+            <div id="playerSuggestions"></div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading draft data...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+    </div>
+
+    <!-- Chat Box -->
+    <div id="chatBox" class="chat-box">
+        <div class="chat-header">
+            <h4>🤖 Draft Assistant AI</h4>
+            <button id="toggleChat" class="toggle-chat">−</button>
+        </div>
+        <div id="chatContent" class="chat-content">
+            <div id="chatMessages" class="chat-messages">
+                <div class="chat-message ai-message">
+                    <div class="message-content">
+                        Welcome! Load your draft to get AI-powered pick suggestions based on your strategy and current roster.
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask about draft strategy..." disabled>
+                <button id="sendChat" disabled>Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
